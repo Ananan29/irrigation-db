@@ -1,0 +1,67 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* remove browser scrollbars (optional cute touch) */
+body {
+  -webkit-font-smoothing: antialiased;
+}
+
+/* CREATE DATABASE irrigation_mis;
+USE irrigation_mis;
+
+CREATE TABLE crops (
+    crop_id INT AUTO_INCREMENT PRIMARY KEY,
+    crop_name VARCHAR(50) NOT NULL,
+    water_requirement INT NOT NULL,  -- liters per acre per day
+    preferred_soil VARCHAR(20)
+);
+
+CREATE TABLE fields (
+    field_id INT AUTO_INCREMENT PRIMARY KEY,
+    farmer_name VARCHAR(100) NOT NULL,
+    field_code VARCHAR(20) UNIQUE NOT NULL,
+    area DECIMAL(5,2) NOT NULL,  -- in acres
+    soil_type VARCHAR(20),
+    crop_id INT,
+    FOREIGN KEY (crop_id) REFERENCES crops(crop_id)
+);
+
+CREATE TABLE irrigation_log (
+    log_id INT AUTO_INCREMENT PRIMARY KEY,
+    field_id INT,
+    date DATE,
+    water_supplied INT,  -- liters
+    FOREIGN KEY (field_id) REFERENCES fields(field_id)
+);
+
+CREATE TABLE weather (
+    weather_id INT AUTO_INCREMENT PRIMARY KEY,
+    date DATE,
+    rainfall_mm INT,
+    temperature INT
+);
+
+CREATE VIEW daily_water_need AS
+SELECT 
+    f.field_id,
+    f.field_code,
+    f.area,
+    c.crop_name,
+    c.water_requirement,
+    (f.area * c.water_requirement) AS total_daily_requirement
+FROM fields f
+JOIN crops c ON f.crop_id = c.crop_id;
+
+CREATE VIEW water_balance AS
+SELECT 
+    f.field_code,
+    c.crop_name,
+    d.total_daily_requirement,
+    IFNULL(SUM(i.water_supplied), 0) AS total_supplied,
+    (d.total_daily_requirement - IFNULL(SUM(i.water_supplied), 0)) AS deficit
+FROM daily_water_need d
+JOIN fields f ON f.field_id = d.field_id
+JOIN crops c ON c.crop_id = f.crop_id
+LEFT JOIN irrigation_log i ON i.field_id = f.field_id
+GROUP BY f.field_id, d.total_daily_requirement, c.crop_name; */
